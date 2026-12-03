@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title id="app-title">Punto de Venta</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <!-- Pantalla de login -->
+  <div id="pantalla-login" class="pantalla">
+    <div class="login-card">
+      <div class="login-header">
+        <img data-logo class="marca-logo" alt="Logo del negocio" hidden />
+        <h1 data-marca>FOODPOS</h1>
+        <p>Punto de Venta - Comedores y Negocios Gastronómicos</p>
+      </div>
+      <form id="form-login">
+        <div class="campo">
+          <label for="pin">PIN de usuario</label>
+          <input type="password" id="pin" name="pin" maxlength="8" placeholder="Ingrese su PIN" required autofocus />
+        </div>
+        <div id="error-login" class="alerta error" style="display:none;"></div>
+        <button type="submit" class="btn btn-primary btn-bloque" id="btn-login">Ingresar</button>
+      </form>
+      <div class="login-footer">
+        <small><span data-marca>FOODPOS</span> · Punto de venta gastronómico</small>
+      </div>
+    </div>
+  </div>
+
+  <div id="pantalla-setup" class="pantalla" style="display:none;">
+    <div class="login-card setup-card">
+      <div class="login-header"><img data-logo class="marca-logo" alt="Logo del negocio" hidden /><h1 data-marca>FOODPOS</h1><p>Configuración inicial</p></div>
+      <p class="setup-help">Crea el administrador principal y define el nombre del negocio. El PIN lo eliges tú; no existe un PIN predeterminado.</p>
+      <form id="form-setup">
+        <div class="campo"><label for="setup-negocio">Nombre del negocio</label><input id="setup-negocio" required maxlength="200" placeholder="Ej. Comedor La Esquina" /></div>
+        <div class="campo"><label for="setup-admin">Nombre del administrador</label><input id="setup-admin" required maxlength="200" placeholder="Ej. María Rodríguez" /></div>
+        <div class="campo"><label for="setup-pin">PIN inicial</label><input id="setup-pin" type="password" inputmode="numeric" pattern="[0-9]{4,8}" minlength="4" maxlength="8" required placeholder="4 a 8 dígitos" /></div>
+        <div class="campo"><label for="setup-pin-confirm">Confirmar PIN</label><input id="setup-pin-confirm" type="password" inputmode="numeric" pattern="[0-9]{4,8}" minlength="4" maxlength="8" required /></div>
+        <div id="setup-error" class="alerta error" style="display:none;"></div>
+        <button type="submit" class="btn btn-primary btn-bloque" id="btn-setup">Crear administrador</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Pantalla principal (aplicación) -->
+  <div id="pantalla-app" class="pantalla app" style="display:none;">
+    <div class="app-body">
+      <aside class="app-sidebar">
+        <div class="sidebar-brand">
+          <div class="sidebar-brand-mark"><img data-logo class="sidebar-logo" alt="Logo del negocio" hidden /><span class="sidebar-brand-fallback">F</span></div>
+          <div><strong data-marca>FOODPOS</strong><span id="sidebar-submarca">Control gastronómico</span></div>
+        </div>
+        <nav class="menu">
+          <div class="menu-titulo">Módulos</div>
+          <div class="menu-grupo">
+            <button class="menu-grupo-titulo" type="button" aria-expanded="true"><span>Resumen</span><b>⌃</b></button>
+            <button class="menu-item activo" data-seccion="inicio"><span class="icon" data-icon="home"></span> Inicio</button>
+          </div>
+          <div class="menu-grupo">
+            <button class="menu-grupo-titulo" type="button" aria-expanded="true"><span>Ventas</span><b>⌃</b></button>
+            <button class="menu-item" data-seccion="punto-venta"><span class="icon" data-icon="cart"></span> Punto de venta</button>
+            <button class="menu-item" data-seccion="mesas"><span class="icon" data-icon="grid"></span> Mesas</button>
+          </div>
+          <div class="menu-grupo">
+            <button class="menu-grupo-titulo" type="button" aria-expanded="true"><span>Caja</span><b>⌃</b></button>
+            <button class="menu-item" data-seccion="caja-apertura"><span class="icon" data-icon="wallet"></span> Apertura de caja</button>
+            <button class="menu-item" data-seccion="caja-movimientos"><span class="icon" data-icon="arrow"></span> Movimientos</button>
+            <button class="menu-item" data-seccion="caja-arqueo"><span class="icon" data-icon="calculator"></span> Arqueo de caja</button>
+            <button class="menu-item" data-seccion="caja-cierres"><span class="icon" data-icon="check"></span> Cierres de caja</button>
+          </div>
+          <div class="menu-grupo">
+            <button class="menu-grupo-titulo" type="button" aria-expanded="true"><span>Catálogo</span><b>⌃</b></button>
+            <button class="menu-item" data-seccion="productos"><span class="icon" data-icon="box"></span> Productos</button>
+            <button class="menu-item" data-seccion="categorias"><span class="icon" data-icon="folder"></span> Categorías</button>
+          </div>
+          <div class="menu-grupo">
+            <button class="menu-grupo-titulo" type="button" aria-expanded="true"><span>Reportes</span><b>⌃</b></button>
+            <button class="menu-item" data-seccion="reportes"><span class="icon" data-icon="chart"></span> Reportes</button>
+            <button class="menu-item" data-seccion="auditoria"><span class="icon" data-icon="audit"></span> Auditoría</button>
+          </div>
+          <div class="menu-grupo">
+            <button class="menu-grupo-titulo" type="button" aria-expanded="true"><span>Administración</span><b>⌃</b></button>
+            <button class="menu-item" data-seccion="usuarios"><span class="icon" data-icon="users"></span> Usuarios</button>
+            <button class="menu-item" data-seccion="roles"><span class="icon" data-icon="shield"></span> Roles y permisos</button>
+            <button class="menu-item" data-seccion="permisos"><span class="icon" data-icon="key"></span> Permisos</button>
+            <button class="menu-item" data-seccion="config"><span class="icon" data-icon="settings"></span> Configuración</button>
+          </div>
+        </nav>
+        <div class="sidebar-footer">
+          <div class="sidebar-status"><span class="sidebar-footer-dot"></span><small id="sidebar-empresa"></small></div>
+          <button class="sidebar-logout" id="btn-cerrar-sesion" type="button"><span>↪</span> Cerrar sesión</button>
+        </div>
+      </aside>
+
+      <main class="app-main">
+        <div class="app-topbar">
+          <div class="topbar-user">
+            <div class="topbar-avatar" id="topbar-avatar">U</div>
+            <div><strong id="topbar-welcome">Bienvenido</strong><span id="topbar-role">Usuario del sistema</span></div>
+          </div>
+          <div class="topbar-center"><span class="topbar-status-dot"></span><div><strong id="topbar-caja">Caja operativa</strong><span id="topbar-hora">Sistema listo</span></div></div>
+          <div class="topbar-date" id="topbar-fecha"></div>
+        </div>
+        <div class="page-header">
+          <div class="page-title-wrap"><span class="page-title-icon" id="page-title-icon">⌂</span><h2 id="page-titulo">Dashboard</h2></div>
+          <div class="page-actions"></div>
+        </div>
+
+        <!-- Inicio / Dashboard -->
+        <section id="sec-inicio" class="seccion activa">
+          <div class="grid resumen dashboard-stats">
+            <div class="tarjeta dashboard-stat dashboard-stat-blue"><span class="dashboard-stat-icon">↗</span><div class="valor" id="stat-ventas-hoy">RD$ 0.00</div><div class="etiqueta">Ventas del día</div></div>
+            <div class="tarjeta dashboard-stat dashboard-stat-green"><span class="dashboard-stat-icon">▤</span><div class="valor" id="stat-transacciones">0</div><div class="etiqueta">Transacciones</div></div>
+            <div class="tarjeta dashboard-stat dashboard-stat-orange"><span class="dashboard-stat-icon">▣</span><div class="valor" id="stat-efectivo-caja">RD$ 0.00</div><div class="etiqueta">Efectivo disponible</div></div>
+            <div class="tarjeta dashboard-stat dashboard-stat-purple"><span class="dashboard-stat-icon">◎</span><div class="valor" id="stat-usuarios">0</div><div class="etiqueta">Usuarios activos</div></div>
+          </div>
+          <div class="dashboard-grid">
+            <div class="panel dashboard-chart-panel"><div class="panel-heading"><h3>Ventas por hora</h3><span class="chart-caption">Hoy · RD$</span></div><div id="ventas-hora-chart" class="ventas-hora-chart"><div class="chart-empty">Cargando ventas...</div></div></div>
+            <div class="panel dashboard-chart-panel"><div class="panel-heading"><h3>Productos más vendidos</h3><span class="chart-caption">Top 5</span></div><div id="platos-dia-lista" class="platos-dia-lista"><div class="chart-empty">Cargando productos...</div></div></div>
+          </div>
+          <div class="dashboard-grid dashboard-grid-bottom">
+            <div class="panel dashboard-transactions"><div class="panel-heading"><h3>Últimas ventas</h3><button class="link-action" data-seccion="reportes">Ver todas →</button></div><div id="ultimas-ventas-lista"><div class="chart-empty">Cargando transacciones...</div></div></div>
+            <div class="panel dashboard-status"><div class="panel-heading"><h3>Estado del sistema</h3></div><p id="msg-estado">Cargando...</p><div class="status-mini"><span class="status-mini-dot"></span><span id="dashboard-cajas-resumen">Sin cajas abiertas</span></div></div>
+          </div>
+          <div class="dashboard-legacy-stats" aria-hidden="true"><span id="stat-roles">-</span><span id="stat-sesiones">-</span><span id="stat-cuentas-abiertas">0</span></div>
+        </section>
+
+        <section id="sec-reportes" class="seccion" style="display:none;">
+          <div class="toolbar">
+            <button class="btn btn-outline" id="btn-actualizar-reporte">Actualizar</button>
+          </div>
+          <div class="grid resumen reporte-resumen">
+            <div class="tarjeta"><div class="valor" id="reporte-total">RD$ 0.00</div><div class="etiqueta">Total vendido</div></div>
+            <div class="tarjeta"><div class="valor" id="reporte-efectivo">RD$ 0.00</div><div class="etiqueta">Efectivo</div></div>
+            <div class="tarjeta"><div class="valor" id="reporte-tarjeta">RD$ 0.00</div><div class="etiqueta">Tarjeta</div></div>
+            <div class="tarjeta"><div class="valor" id="reporte-transferencia">RD$ 0.00</div><div class="etiqueta">Transferencia</div></div>
+          </div>
+          <div class="tabla-wrap">
+            <table class="tabla" id="tabla-reporte-ventas">
+              <thead><tr><th>Fecha</th><th>Cuenta</th><th>Usuario</th><th>Efectivo</th><th>Tarjeta</th><th>Transferencia</th><th>Total</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Usuarios -->
+        <section id="sec-usuarios" class="seccion" style="display:none;">
+          <div class="toolbar">
+            <button class="btn btn-primary" id="btn-nuevo-usuario">+ Nuevo usuario</button>
+            <input type="text" id="buscar-usuarios" placeholder="Buscar usuarios..." />
+          </div>
+          <div class="tabla-wrap">
+            <table class="tabla" id="tabla-usuarios">
+              <thead>
+                <tr>
+                  <th>ID</th><th>Nombre</th><th>Rol</th><th>Estado</th><th>Último acceso</th><th>Acciones</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <div id="paginacion-usuarios" class="paginacion"></div>
+        </section>
+
+        <!-- Formulario usuario (modal) -->
+        <div id="modal-usuario" class="modal" style="display:none;">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h3 id="modal-usuario-titulo">Nuevo usuario</h3>
+              <button class="btn-cerrar" id="btn-cerrar-modal-usuario">&times;</button>
+            </div>
+            <form id="form-usuario">
+              <input type="hidden" id="usuario-id" />
+              <div class="campo">
+                <label>Nombre</label>
+                <input type="text" id="usuario-nombre" required />
+              </div>
+              <div class="campo">
+                <label>PIN</label>
+                <input type="password" id="usuario-pin" maxlength="8" required />
+              </div>
+              <div class="campo">
+                <label>Rol</label>
+                <select id="usuario-rol" required></select>
+              </div>
+              <div class="campo">
+                <label>Estado</label>
+                <select id="usuario-estado" required>
+                  <option value="Activo">Activo</option>
+                  <option value="Inactivo">Inactivo</option>
+                </select>
+              </div>
+              <div class="campo">
+                <label>
+                  <input type="checkbox" id="usuario-requiere-cambio-pin" /> Requiere cambio de PIN en próximo ingreso
+                </label>
+              </div>
+              <div class="modal-actions">
+                <button type="button" class="btn btn-outline" id="btn-cancelar-usuario">Cancelar</button>
+                <button type="submit" class="btn btn-primary">Guardar</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- Roles -->
+        <section id="sec-roles" class="seccion" style="display:none;">
+          <div class="toolbar">
+            <button class="btn btn-primary" id="btn-nuevo-rol">+ Nuevo rol</button>
+            <input type="text" id="buscar-roles" placeholder="Buscar roles..." />
+          </div>
+          <div class="tabla-wrap">
+            <table class="tabla" id="tabla-roles">
+              <thead>
+                <tr><th>ID</th><th>Nombre</th><th>Descripción</th><th>Acciones</th></tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Formulario rol (modal) -->
+        <div id="modal-rol" class="modal" style="display:none;">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h3 id="modal-rol-titulo">Nuevo rol</h3>
+              <button class="btn-cerrar" id="btn-cerrar-modal-rol">&times;</button>
+            </div>
+            <form id="form-rol">
+              <input type="hidden" id="rol-id" />
+              <div class="campo">
+                <label>Nombre del rol</label>
+                <input type="text" id="rol-nombre" required />
+              </div>
+              <div class="campo">
+                <label>Descripción</label>
+                <input type="text" id="rol-descripcion" />
+              </div>
+              <div class="modal-actions">
+                <button type="button" class="btn btn-outline" id="btn-cancelar-rol">Cancelar</button>
+                <button type="submit" class="btn btn-primary">Guardar</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- Permisos -->
+        <section id="sec-permisos" class="seccion" style="display:none;">
+          <div class="toolbar">
+            <label>Rol:</label>
+            <select id="filtro-rol-permisos"></select>
+            <label>Módulo:</label>
+            <input type="text" id="buscar-modulo" placeholder="Buscar módulo..." />
+          </div>
+          <div class="tabla-wrap">
+            <table class="tabla" id="tabla-permisos">
+              <thead>
+                <tr>
+                  <th>Rol</th><th>Módulo</th><th>Ver</th><th>Crear</th><th>Editar</th><th>Eliminar</th><th>Acciones</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Formulario permiso (modal) -->
+        <div id="modal-permiso" class="modal" style="display:none;">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h3 id="modal-permiso-titulo">Configurar permiso</h3>
+              <button class="btn-cerrar" id="btn-cerrar-modal-permiso">&times;</button>
+            </div>
+            <form id="form-permiso">
+              <input type="hidden" id="permiso-id" />
+              <div class="campo">
+                <label>Rol</label>
+                <select id="permiso-rol" required></select>
+              </div>
+              <div class="campo">
+                <label>Módulo</label>
+                <input type="text" id="permiso-modulo" required placeholder="Ej: usuarios, configuracion, seguridad" />
+              </div>
+              <div class="campo checkboxes">
+                <label>Acciones permitidas</label>
+                <label><input type="checkbox" id="permiso-ver" /> Ver</label>
+                <label><input type="checkbox" id="permiso-crear" /> Crear</label>
+                <label><input type="checkbox" id="permiso-editar" /> Editar</label>
+                <label><input type="checkbox" id="permiso-eliminar" /> Eliminar</label>
+              </div>
+              <div class="modal-actions">
+                <button type="button" class="btn btn-outline" id="btn-cancelar-permiso">Cancelar</button>
+                <button type="submit" class="btn btn-primary">Guardar</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- Configuración -->
+        <section id="sec-config" class="seccion" style="display:none;">
+          <div class="toolbar">
+          </div>
+          <div class="formulario-config">
+            <div class="campo">
+              <label>Nombre comercial</label>
+              <input type="text" id="cfg-nombre-comercial" />
+            </div>
+            <div class="campo">
+              <label>Razón social</label>
+              <input type="text" id="cfg-razon-social" />
+            </div>
+            <div class="campo">
+              <label>RNC</label>
+              <input type="text" id="cfg-rnc" />
+            </div>
+            <div class="campo">
+              <label>Teléfono</label>
+              <input type="text" id="cfg-telefono" />
+            </div>
+            <div class="campo">
+              <label>Dirección</label>
+              <input type="text" id="cfg-direccion" />
+            </div>
+            <div class="campo">
+              <label>Provincia</label>
+              <input type="text" id="cfg-provincia" />
+            </div>
+            <div class="campo">
+              <label>Régimen fiscal</label>
+              <input type="text" id="cfg-regimen-fiscal" />
+            </div>
+            <div class="campo">
+              <label>Tasa USD</label>
+              <input type="number" id="cfg-tasa-usd" step="0.01" />
+            </div>
+            <div class="campo">
+              <label>Tasa EUR</label>
+              <input type="number" id="cfg-tasa-eur" step="0.01" />
+            </div>
+            <div class="campo">
+              <label>Porcentaje propina (%)</label>
+              <input type="number" id="cfg-propina-porcentaje" step="0.01" />
+            </div>
+            <div class="campo bool">
+              <label><input type="checkbox" id="cfg-cobrar-itbis" /> Cobrar ITBIS</label>
+            </div>
+            <div class="campo bool">
+              <label><input type="checkbox" id="cfg-cobrar-propina" /> Cobrar propina</label>
+            </div>
+            <div class="config-section-label">Personalización visual</div>
+            <div class="campo"><label for="cfg-color-primario">Color de navegación</label><input type="color" id="cfg-color-primario" value="#0d1726" /></div>
+            <div class="campo"><label for="cfg-color-acento">Color de acción</label><input type="color" id="cfg-color-acento" value="#ff7900" /></div>
+            <div class="campo"><label for="cfg-tema">Estilo de interfaz</label><select id="cfg-tema"><option value="premium">Premium</option><option value="compacto">Compacto</option><option value="alto-contraste">Alto contraste</option></select></div>
+            <div class="campo marca-upload"><label for="cfg-logo">Logo del negocio</label><input type="file" id="cfg-logo" accept="image/png,image/jpeg,image/webp" /><small>PNG, JPG o WebP · máximo 2 MB</small></div>
+            <div class="campo marca-upload"><label for="cfg-fondo-login">Imagen de fondo del inicio</label><input type="file" id="cfg-fondo-login" accept="image/png,image/jpeg,image/webp" /><small>Se mostrará detrás del acceso al sistema · máximo 2 MB</small></div>
+            <div class="marca-preview" id="marca-preview" hidden><img id="cfg-logo-preview" alt="Vista previa del logo" /><span>Vista previa de la marca</span></div>
+            <button class="btn btn-primary" id="btn-guardar-config">Guardar configuración</button>
+          </div>
+        </section>
+
+        <!-- Auditoría -->
+        <section id="sec-auditoria" class="seccion" style="display:none;">
+          <div class="toolbar">
+          </div>
+          <div class="tabla-wrap">
+            <table class="tabla" id="tabla-auditoria">
+              <thead>
+                <tr><th>Fecha</th><th>Usuario</th><th>Acción</th><th>Entidad</th><th>ID entidad</th><th>IP</th></tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Categorías -->
+        <section id="sec-categorias" class="seccion" style="display:none;">
+          <div class="toolbar">
+            <button class="btn btn-primary" id="btn-nueva-categoria">+ Nueva categoría</button>
+            <input type="text" id="buscar-categorias" placeholder="Buscar categorías..." />
+          </div>
+          <div class="tabla-wrap">
+            <table class="tabla" id="tabla-categorias">
+              <thead>
+                <tr><th>ID</th><th>Nombre</th><th>Descripción</th><th>Orden</th><th>Activa</th><th>Acciones</th></tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Formulario categoría (modal) -->
+        <div id="modal-categoria" class="modal" style="display:none;">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h3 id="modal-categoria-titulo">Nueva categoría</h3>
+              <button class="btn-cerrar" id="btn-cerrar-modal-categoria">&times;</button>
+            </div>
+            <form id="form-categoria">
+              <input type="hidden" id="categoria-id" />
+              <div class="campo">
+                <label>Nombre</label>
+                <input type="text" id="categoria-nombre" required />
+              </div>
+              <div class="campo">
+                <label>Descripción</label>
+                <input type="text" id="categoria-descripcion" />
+              </div>
+              <div class="campo">
+                <label>Orden</label>
+                <input type="number" id="categoria-orden" value="0" min="0" />
+              </div>
+              <div class="campo bool">
+                <label><input type="checkbox" id="categoria-activa" checked /> Activa</label>
+              </div>
+              <div class="modal-actions">
+                <button type="button" class="btn btn-outline" id="btn-cancelar-categoria">Cancelar</button>
+                <button type="submit" class="btn btn-primary">Guardar</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- Productos -->
+        <section id="sec-productos" class="seccion" style="display:none;">
+          <div class="toolbar">
+            <button class="btn btn-primary" id="btn-nuevo-producto">+ Nuevo producto</button>
+            <label>Categoría:</label>
+            <select id="filtro-categoria-productos"></select>
+            <input type="text" id="buscar-productos" placeholder="Buscar productos..." />
+          </div>
+          <div class="tabla-wrap">
+            <table class="tabla" id="tabla-productos">
+              <thead>
+                <tr><th>Imagen</th><th>Código</th><th>Producto</th><th>Categoría</th><th>Precio</th><th>Activa</th><th>Acciones</th></tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Formulario producto (modal) -->
+        <div id="modal-producto" class="modal" style="display:none;">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h3 id="modal-producto-titulo">Nuevo producto</h3>
+              <button class="btn-cerrar" id="btn-cerrar-modal-producto">&times;</button>
+            </div>
+            <form id="form-producto">
+              <input type="hidden" id="producto-id" />
+              <div class="campo">
+                <label>Categoría</label>
+                <select id="producto-categoria" required></select>
+              </div>
+              <div class="campo">
+                <label>Código</label>
+                <input type="text" id="producto-codigo" placeholder="Opcional" />
+              </div>
+              <div class="campo">
+                <label>Nombre</label>
+                <input type="text" id="producto-nombre" required />
+              </div>
+              <div class="campo">
+                <label>Descripción</label>
+                <input type="text" id="producto-descripcion" />
+              </div>
+              <div class="campo producto-imagen-campo">
+                <label for="producto-imagen">Imagen del producto</label>
+                <div class="producto-imagen-editor">
+                  <div class="producto-imagen-preview" id="producto-imagen-preview"><span>Sin imagen</span></div>
+                  <div class="producto-imagen-upload">
+                    <input type="file" id="producto-imagen" accept="image/png,image/jpeg,image/webp" />
+                    <small>PNG, JPG o WEBP · máximo 1.5 MB</small>
+                    <button type="button" class="btn btn-outline btn-imagen-google" id="btn-buscar-imagen-google">Buscar imágenes en Google</button>
+                    <button type="button" class="btn btn-outline btn-imagen-quitar" id="btn-quitar-imagen">Quitar imagen</button>
+                  </div>
+                </div>
+              </div>
+              <div class="campo">
+                <label>Precio de venta (RD$)</label>
+                <input type="number" id="producto-precio" step="0.01" min="0" required />
+              </div>
+              <div class="campo">
+                <label>Costo (RD$)</label>
+                <input type="number" id="producto-costo" step="0.01" min="0" />
+              </div>
+              <div class="campo bool">
+                <label><input type="checkbox" id="producto-itbis" /> Cobrar ITBIS</label>
+              </div>
+              <div class="campo bool">
+                <label><input type="checkbox" id="producto-propina" /> Aplica propina</label>
+              </div>
+              <div class="campo bool">
+                <label><input type="checkbox" id="producto-activa" checked /> Activa</label>
+              </div>
+              <div class="modal-actions">
+                <button type="button" class="btn btn-outline" id="btn-cancelar-producto">Cancelar</button>
+                <button type="submit" class="btn btn-primary">Guardar</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- Mesas -->
+        <section id="sec-mesas" class="seccion" style="display:none;">
+          <div class="toolbar">
+            <button class="btn btn-primary" id="btn-nueva-mesa">+ Nueva mesa</button>
+            <input type="text" id="buscar-mesas" placeholder="Buscar mesas..." />
+          </div>
+          <div class="tabla-wrap">
+            <table class="tabla" id="tabla-mesas">
+              <thead>
+                <tr><th>ID</th><th>Código</th><th>Nombre</th><th>Capacidad</th><th>Estado</th><th>Zona</th><th>Acciones</th></tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Formulario mesa (modal) -->
+        <div id="modal-mesa" class="modal" style="display:none;">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h3 id="modal-mesa-titulo">Nueva mesa</h3>
+              <button class="btn-cerrar" id="btn-cerrar-modal-mesa">&times;</button>
+            </div>
+            <form id="form-mesa">
+              <input type="hidden" id="mesa-id" />
+              <div class="campo">
+                <label>Código</label>
+                <input type="text" id="mesa-codigo" required />
+              </div>
+              <div class="campo">
+                <label>Nombre</label>
+                <input type="text" id="mesa-nombre" />
+              </div>
+              <div class="campo">
+                <label>Capacidad</label>
+                <input type="number" id="mesa-capacidad" value="4" min="1" />
+              </div>
+              <div class="campo">
+                <label>Estado</label>
+                <select id="mesa-estado" required>
+                  <option value="disponible">Disponible</option>
+                  <option value="ocupada">Ocupada</option>
+                  <option value="reservada">Reservada</option>
+                  <option value="bloqueada">Bloqueada</option>
+                </select>
+              </div>
+              <div class="campo">
+                <label>Zona</label>
+                <input type="text" id="mesa-zona" />
+              </div>
+              <div class="modal-actions">
+                <button type="button" class="btn btn-outline" id="btn-cancelar-mesa">Cancelar</button>
+                <button type="submit" class="btn btn-primary">Guardar</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- Apertura de Caja -->
+        <section id="sec-caja-apertura" class="seccion" style="display:none;">
+          <div class="toolbar">
+          </div>
+          <div class="formulario-config">
+            <div class="campo">
+              <label>Fondo inicial (RD$)</label>
+              <input type="number" id="caja-fondo-inicial" step="0.01" min="0" required />
+            </div>
+            <div class="campo">
+              <label>Notas</label>
+              <input type="text" id="caja-apertura-notas" placeholder="Notas opcionales" />
+            </div>
+            <div class="campo bool">
+              <label id="caja-estado-actual"></label>
+            </div>
+            <button class="btn btn-primary" id="btn-abrir-caja">Abrir Caja</button>
+            <button class="btn btn-outline" id="btn-cerrar-caja-sesion" style="display:none;">Cerrar Caja</button>
+          </div>
+          <div class="panel" id="caja-apertura-panel" style="margin-top:20px;">
+            <h4>Detalle de la caja abierta</h4>
+            <div id="caja-apertura-detalle"></div>
+          </div>
+        </section>
+
+        <!-- Movimientos de Caja -->
+        <section id="sec-caja-movimientos" class="seccion" style="display:none;">
+          <div class="toolbar">
+            <button class="btn btn-primary" id="btn-nuevo-movimiento">+ Nuevo movimiento</button>
+            <label>Tipo:</label>
+            <select id="filtro-tipo-movimiento">
+              <option value="">Todos</option>
+              <option value="entrada">Entrada</option>
+              <option value="retiro">Retiro</option>
+              <option value="gasto">Gasto</option>
+            </select>
+            <input type="text" id="buscar-movimientos" placeholder="Buscar movimientos..." />
+          </div>
+          <div class="tabla-wrap">
+            <table class="tabla" id="tabla-movimientos">
+              <thead>
+                <tr><th>Fecha</th><th>Tipo</th><th>Concepto</th><th>Monto</th><th>Usuario</th><th>Estado</th><th>Acciones</th></tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Formulario movimiento (modal) -->
+        <div id="modal-movimiento" class="modal" style="display:none;">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h3 id="modal-movimiento-titulo">Nuevo movimiento</h3>
+              <button class="btn-cerrar" id="btn-cerrar-modal-movimiento">&times;</button>
+            </div>
+            <form id="form-movimiento">
+              <input type="hidden" id="movimiento-id" />
+              <div class="campo">
+                <label>Tipo</label>
+                <select id="movimiento-tipo" required>
+                  <option value="entrada">Entrada</option>
+                  <option value="retiro">Retiro</option>
+                  <option value="gasto">Gasto</option>
+                </select>
+              </div>
+              <div class="campo">
+                <label>Monto (RD$)</label>
+                <input type="number" id="movimiento-monto" step="0.01" min="0" required />
+              </div>
+              <div class="campo">
+                <label>Concepto</label>
+                <input type="text" id="movimiento-concepto" required />
+              </div>
+              <div class="campo">
+                <label>Categoría</label>
+                <input type="text" id="movimiento-categoria" />
+              </div>
+              <div class="campo">
+                <label>Beneficiario</label>
+                <input type="text" id="movimiento-beneficiario" />
+              </div>
+              <div class="campo">
+                <label>Notas</label>
+                <input type="text" id="movimiento-notas" />
+              </div>
+              <div class="modal-actions">
+                <button type="button" class="btn btn-outline" id="btn-cancelar-movimiento">Cancelar</button>
+                <button type="submit" class="btn btn-primary">Guardar</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- Arqueo de Caja -->
+        <section id="sec-caja-arqueo" class="seccion" style="display:none;">
+          <div class="toolbar">
+          </div>
+          <div class="formulario-config">
+            <div class="campo">
+              <label>Efectivo contado (RD$)</label>
+              <input type="number" id="arqueo-efectivo-contado" step="0.01" min="0" required />
+            </div>
+            <div class="campo">
+              <label>Tarjeta reportado (RD$)</label>
+              <input type="number" id="arqueo-tarjeta-reportado" step="0.01" min="0" />
+            </div>
+            <div class="campo">
+              <label>Transferencia reportado (RD$)</label>
+              <input type="number" id="arqueo-transferencia-reportado" step="0.01" min="0" />
+            </div>
+            <div class="campo">
+              <label>Notas</label>
+              <input type="text" id="arqueo-notas" />
+            </div>
+            <div class="campo">
+              <label>USD contado</label>
+              <input type="number" id="arqueo-usd-contado" step="0.01" min="0" />
+            </div>
+            <div class="campo">
+              <label>EUR contado</label>
+              <input type="number" id="arqueo-eur-contado" step="0.01" min="0" />
+            </div>
+            <div class="arqueo-resumen" style="margin-top:20px; background:#faf7f0; padding:16px; border-radius:8px;">
+              <h4>Resumen del sistema</h4>
+              <p><strong>Efectivo sistema:</strong> <span id="arqueo-efectivo-sistema">RD$ 0.00</span></p>
+              <p><strong>Tarjeta sistema:</strong> <span id="arqueo-tarjeta-sistema">RD$ 0.00</span></p>
+              <p><strong>Transferencia sistema:</strong> <span id="arqueo-transferencia-sistema">RD$ 0.00</span></p>
+              <p><strong>Efectivo esperado:</strong> <span id="arqueo-efectivo-esperado">RD$ 0.00</span></p>
+              <p><strong>Diferencia:</strong> <span id="arqueo-diferencia">RD$ 0.00</span></p>
+            </div>
+            <button class="btn btn-primary" id="btn-guardar-arqueo">Guardar arqueo</button>
+          </div>
+        </section>
+
+        <!-- Cierres de Caja -->
+        <section id="sec-caja-cierres" class="seccion" style="display:none;">
+          <div class="toolbar">
+            <input type="text" id="buscar-cierres" placeholder="Buscar cierres..." />
+          </div>
+          <div class="tabla-wrap">
+            <table class="tabla" id="tabla-cierres">
+              <thead>
+                <tr><th>Fecha cierre</th><th>Fecha apertura</th><th>Usuario</th><th>Fondo inicial</th><th>Total ventas</th><th>Efectivo</th><th>Tarjeta</th><th>Transferencia</th><th>Diferencia</th></tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Punto de Venta -->
+        <section id="sec-punto-venta" class="seccion" style="display:none;">
+          <div class="pv-heading"><div></div><button class="btn btn-primary pv-new-account" id="btn-nueva-cuenta">+ Nueva cuenta</button></div>
+          <div class="pv-layout">
+            <!-- Panel izquierdo: mesas y productos -->
+            <div class="pv-panel pv-panel-mesas">
+              <h4>Mesas</h4>
+              <div class="mesas-grid" id="mesas-grid"></div>
+            </div>
+            <div class="pv-panel pv-panel-productos">
+              <div class="pv-products-head"><div><h4>Productos</h4></div><input id="pv-buscar-producto" class="pv-search" type="search" placeholder="Buscar..." /></div>
+              <div class="pv-category-tabs" id="pv-category-tabs"></div>
+              <div class="productos-grid" id="productos-grid"></div>
+            </div>
+            <!-- Panel derecho: cuenta actual -->
+            <div class="pv-panel pv-panel-cuenta">
+              <h4>Cuenta Actual</h4>
+              <div class="cuenta-info" id="cuenta-info">
+                <p><strong>Número:</strong> <span id="cuenta-numero">-</span></p>
+                <p><strong>Mesa:</strong> <span id="cuenta-mesa">-</span></p>
+                <p><strong>Estado:</strong> <span id="cuenta-estado">-</span></p>
+              </div>
+              <div class="cuenta-detalles" id="cuenta-detalles">
+                <table class="tabla">
+                  <thead>
+                    <tr><th>Producto</th><th>Cant.</th><th>Precio</th><th>Subtotal</th><th>Acciones</th></tr>
+                  </thead>
+                  <tbody id="tbody-cuenta"></tbody>
+                </table>
+              </div>
+              <div class="cuenta-totales">
+                <p><strong>Subtotal:</strong> <span id="total-subtotal">RD$ 0.00</span></p>
+                <p><strong>ITBIS:</strong> <span id="total-itbis">RD$ 0.00</span></p>
+                <p><strong>Propina:</strong> <span id="total-propina">RD$ 0.00</span></p>
+                <p><strong class="total-final">Total:</strong> <span id="total-final">RD$ 0.00</span></p>
+              </div>
+              <div class="pv-actions">
+                <button class="btn btn-outline" id="btn-limpiar-cuenta">Limpiar</button>
+                <button class="btn btn-outline" id="btn-imprimir-cuenta">Imprimir</button>
+                <button class="btn btn-cobrar" id="btn-cerrar-cuenta">Cobrar <span>(F10)</span></button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" style="display:none;"></div>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>
